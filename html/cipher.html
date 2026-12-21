@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  Cipherverse — Cipher Lab page.
+  Styling: css/style.css
+  Behaviour: js/script.js and js/lab.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher Lab — Cipherverse</title>
+  <meta name="description" content="Encrypt and decrypt text with Caesar, Columnar Transposition, Hill and XOR ciphers in Cipherverse.">
+  <meta name="theme-color" content="#05060F">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <nav class="navbar__inner container" aria-label="Main navigation">
+      <a href="Cipherverse.html#home" class="logo" aria-label="Cipherverse home">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNpcGhlcnZlcnNlIGxvZ28iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVCODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyRjVCRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPCEtLSBwYWRsb2NrIGJvZHkgLS0+CiAgPHJlY3QgeD0iMTkiIHk9IjI5IiB3aWR0aD0iMjYiIGhlaWdodD0iMjAiIHJ4PSI1IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBwYWRsb2NrIHNoYWNrbGUgLS0+CiAgPHBhdGggZD0iTTI0IDI5di01YTggOCAwIDAgMSAxNiAwdjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0ga2V5aG9sZSAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIzLjIiIGZpbGw9IiMyRjVCRkYiLz4KICA8cmVjdCB4PSIzMC42IiB5PSIzOCIgd2lkdGg9IjIuOCIgaGVpZ2h0PSI2IiByeD0iMS40IiBmaWxsPSIjMkY1QkZGIi8+Cjwvc3ZnPgo=" alt="" width="32" height="32">
+        <span>Cipherverse</span>
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="Cipherverse.html#features">Features</a></li>
+        <li><a href="Cipherverse.html#about">About</a></li>
+        <li><a href="cipher.html">Cipher Lab</a></li>
+        <li class="only-mobile"><a href="Cipherverse.html#home">← Back to home</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <a href="Cipherverse.html#home" class="btn btn--outline btn--sm">← Back to home</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== CIPHER LAB ===================== -->
+    <section class="section lab-section" id="cipher-lab">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Cipher Lab</span>
+          <h2>Encrypt or Decrypt in seconds</h2>
+          <p>Pick a cipher, choose a mode, enter your text and key, then run the conversion.</p>
+        </div>
+
+        <div class="lab">
+          <div class="lab-card reveal">
+            <div class="lab-block">
+              <h2 class="lab-card__title">1 · Choose a cipher</h2>
+              <div class="chips" role="group" aria-label="Cipher type">
+                <button type="button" class="chip" data-cipher="caesar" aria-pressed="true">Caesar</button>
+                <button type="button" class="chip" data-cipher="columnar" aria-pressed="false">Columnar</button>
+                <button type="button" class="chip" data-cipher="hill" aria-pressed="false">Hill</button>
+                <button type="button" class="chip" data-cipher="xor" aria-pressed="false">XOR</button>
+              </div>
+              <p class="lab-desc" id="cipherDescription"></p>
+            </div>
+
+            <div class="lab-block">
+              <h2 class="lab-card__title">2 · Choose a mode</h2>
+              <div class="segmented segmented--full" role="group" aria-label="Mode">
+                <button type="button" data-mode="encrypt" aria-pressed="true">Encrypt</button>
+                <button type="button" data-mode="decrypt" aria-pressed="false">Decrypt</button>
+              </div>
+            </div>
+
+            <div class="lab-block">
+              <h2 class="lab-card__title">3 · Enter your text and key</h2>
+
+              <div class="field lab-block">
+                <label class="field__label" for="inputText" id="inputLabel">Plain text</label>
+                <textarea class="textarea" id="inputText" spellcheck="false" autocomplete="off"></textarea>
+                <span class="field__help" id="inputHelp"></span>
+              </div>
+
+              <div class="field">
+                <div class="key-head">
+                  <span class="field__label" id="keyLabel">Key</span>
+                  <button type="button" class="btn btn--outline btn--sm" id="showKeyBtn" aria-pressed="false">Show</button>
+                </div>
+
+                <div id="keyNumber" hidden>
+                  <input class="input" id="keyNumberInput" type="password" inputmode="numeric" autocomplete="new-password" placeholder="e.g. 4 or -3" aria-labelledby="keyLabel">
+                </div>
+
+                <div id="keyText" hidden>
+                  <input class="input" id="keyTextInput" type="password" autocomplete="new-password" spellcheck="false" placeholder="Enter your key" aria-labelledby="keyLabel">
+                  <div id="columnarVariant" class="variant-options" hidden>
+                    <span class="field__help">Columnar type</span>
+                    <div class="segmented" role="group" aria-label="Columnar type">
+                      <button type="button" data-columnar="single" aria-pressed="true">Single</button>
+                      <button type="button" data-columnar="double" aria-pressed="false">Double</button>
+                    </div>
+                  </div>
+                  <div id="keyTextSecond" hidden>
+                    <label class="field__label" for="keyTextSecondInput">Second key</label>
+                    <input class="input" id="keyTextSecondInput" type="password" autocomplete="new-password" spellcheck="false" placeholder="e.g. KEY">
+                  </div>
+                </div>
+
+                <div id="keyMatrix" hidden>
+                  <div class="matrix-head">
+                    <span class="field__help">Matrix size</span>
+                    <div class="segmented" role="group" aria-label="Matrix size">
+                      <button type="button" data-size="2" aria-pressed="false">2 × 2</button>
+                      <button type="button" data-size="3" aria-pressed="true">3 × 3</button>
+                    </div>
+                  </div>
+                  <p class="field__help matrix-help">Enter one letter (A–Z) or any integer in each cell.</p>
+                  <div class="matrix matrix--3" id="matrixGrid" role="group" aria-labelledby="keyLabel"></div>
+                </div>
+
+                <span class="field__help" id="keyHelp"></span>
+              </div>
+            </div>
+
+            <div class="lab-actions">
+              <button type="button" class="btn btn--primary btn--lg" id="runBtn">Encrypt</button>
+              <button type="button" class="btn btn--outline" id="exampleBtn">Load example</button>
+              <button type="button" class="btn btn--ghost" id="clearBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="lab-card reveal" data-delay="1">
+            <h2 class="lab-card__title">Result</h2>
+            <div class="output output--empty" id="output" aria-live="polite">Your result will appear here.</div>
+            <p class="status" id="status" role="status"></p>
+
+            <div class="result-actions">
+              <button type="button" class="btn btn--outline btn--sm" id="copyBtn" disabled>Copy result</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="howItWorksBtn" aria-expanded="false" aria-controls="detailsWrap">How it works</button>
+            </div>
+
+            <div class="details" id="detailsWrap" hidden>
+              <h2 class="lab-card__title">How it worked</h2>
+              <div id="detailsBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="Cipherverse.html#home" class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNpcGhlcnZlcnNlIGxvZ28iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVCODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyRjVCRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPCEtLSBwYWRsb2NrIGJvZHkgLS0+CiAgPHJlY3QgeD0iMTkiIHk9IjI5IiB3aWR0aD0iMjYiIGhlaWdodD0iMjAiIHJ4PSI1IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBwYWRsb2NrIHNoYWNrbGUgLS0+CiAgPHBhdGggZD0iTTI0IDI5di01YTggOCAwIDAgMSAxNiAwdjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0ga2V5aG9sZSAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIzLjIiIGZpbGw9IiMyRjVCRkYiLz4KICA8cmVjdCB4PSIzMC42IiB5PSIzOCIgd2lkdGg9IjIuOCIgaGVpZ2h0PSI2IiByeD0iMS40IiBmaWxsPSIjMkY1QkZGIi8+Cjwvc3ZnPgo=" alt="" width="32" height="32"><span>Cipherverse</span></a>
+          <p>A free, in-browser lab for classical ciphers. Built for learning.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="cipher.html">Cipher Lab</a></li>
+            <li><a href="Cipherverse.html#features">Features</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="Cipherverse.html#about">About</a></li>
+            <li><a href="https://github.com/your-username/cipherverse" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Cipherverse. All rights reserved.</span>
+        <span>Made for learning cryptography.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../js/ciphers/caesar.js" defer></script>
+  <script src="../js/ciphers/columnar.js" defer></script>
+  <script src="../js/ciphers/hill.js" defer></script>
+  <script src="../js/ciphers/xor.js" defer></script>
+  <script src="../js/script.js" defer></script>
+  <script src="../js/lab.js" defer></script>
+
+</body>
+</html>
