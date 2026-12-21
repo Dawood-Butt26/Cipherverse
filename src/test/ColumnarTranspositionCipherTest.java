@@ -2,9 +2,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class ColumnarTranspositionCipherTest {
+public class ColumnarTranspositionCipherTest {
     @Test
-    void encryptsAndDecryptsSingleColumnar() {
+    public void encryptsAndDecryptsSingleColumnar() {
         String cipher = ColumnarTranspositionCipher.encryptMessage("Geeks for Geeks", "HACK");
         assertEquals("e  kefGsGsrekoe_", cipher);
         assertEquals("Geeks for Geeks",
@@ -12,7 +12,7 @@ class ColumnarTranspositionCipherTest {
     }
 
     @Test
-    void supportsRepeatedLettersInTheKey() {
+    public void supportsRepeatedLettersInTheKey() {
         String cipher = ColumnarTranspositionCipher.encryptMessage("HELLO WORLD", "HELLO");
         assertEquals("HELLO WORLD",
             ColumnarTranspositionCipher.decryptMessage(cipher, "HELLO"));

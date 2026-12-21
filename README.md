@@ -1,22 +1,46 @@
 # Cipherverse
 
-A single-page, browser-based lab for Caesar, Columnar Transposition, Hill and XOR ciphers.
+Cipherverse is a simple website for learning four classic ciphers:
 
-## Run the website
+- Caesar
+- Columnar Transposition
+- Hill
+- XOR
 
-Open `html/Cipherverse.html` for the home page, or click **Go Live** in VS Code.
-The root `index.html` redirects Live Server to `html/Cipherverse.html`.
-The Cipher Lab opens from `html/cipher.html`.
+You can enter text, choose a key, and encrypt or decrypt it in your browser. The project also includes Java console versions of the same ciphers.
 
-## Run the Java programs
+## Try the Website
 
-The Java programs are individual console applications. Compile them with Maven:
+1. Open the project in VS Code.
+2. Install the **Live Server** extension.
+3. Open `index.html`.
+4. Click **Go Live**.
+
+The website will open in your browser.
+
+You can also open `html/Cipherverse.html` directly.
+
+## How to Use the Cipher Lab
+
+1. Open the **Cipher Lab** from the website.
+2. Choose a cipher.
+3. Select **Encrypt** or **Decrypt**.
+4. Enter your text and key.
+5. Click the button to see the result.
+
+The page also shows the steps used to create the result.
+
+## Run the Java Programs
+
+Make sure Java and Maven are installed.
+
+Compile the Java files:
 
 ```bash
 mvn compile
 ```
 
-Run one program at a time:
+Run a program:
 
 ```bash
 java -cp target/classes CaesarCipher
@@ -25,42 +49,32 @@ java -cp target/classes HillCipher
 java -cp target/classes XOREncryption
 ```
 
-One-shot examples:
+Each program opens a simple menu where you can choose encrypt, decrypt, or exit.
 
-```bash
-java -cp target/classes CaesarCipher encrypt "ATTACKATONCE" 4
-java -cp target/classes ColumnarTranspositionCipher encrypt "Geeks for Geeks" HACK
-java -cp target/classes HillCipher encrypt ACT GYBNQKURP 3
-java -cp target/classes XOREncryption encrypt "Hello Cipherverse" Pass9
-```
+## Run the Tests
 
-## Unit tests
+In VS Code, open the **Testing** view from the left sidebar. You can also open a test file and click **Run Test** above a test method or test class.
 
-JUnit 5 tests live in `src/test`.
+The Test Results panel will show which tests passed or failed.
+
+You can also run every test from the terminal:
 
 ```bash
 mvn test
 ```
 
-## Project structure
+## Project Files
 
 ```text
-html/
-  Cipherverse.html      Home page
-  cipher.html           Separate Cipher Lab page
-index.html              Live Server redirect to html/Cipherverse.html
-css/style.css           Shared styling
-js/
-  script.js             Navigation and page animations
-  lab.js                Cipher Lab interface
-  ciphers/              Browser cipher engines
-src/main/               Individual Java console programs
-src/test/               JUnit 5 unit tests
-pom.xml                 Maven and JUnit configuration
+index.html             Opens the website
+html/                  Website pages
+css/                   Website styling
+js/                    Website behavior and cipher logic
+src/main/              Java console programs
+src/test/              Java tests
+pom.xml                Maven settings
 ```
 
-## Notes
+## Important Note
 
-- Hill keys accept letters (`A`–`Z`) or numeric values (`0`–`25`). A 2×2 key can be entered as `3,3,2,5`.
-- Columnar has single and double modes in the browser.
-- These are classical teaching ciphers and are not secure for real secrets.
+These ciphers are made for learning. They are not secure enough for passwords, private messages, or real-world secrets.
